@@ -1,0 +1,985 @@
+title: Home
+views:
+
+  # ══════════════════════════════════════════
+  # VIEW 1 — HOME
+  # ══════════════════════════════════════════
+  - type: sections
+    title: Home
+    path: home
+    icon: mdi:home
+    max_columns: 1
+    sections:
+      - type: grid
+        cards:
+
+          # Navigation
+          - type: custom:bubble-card
+            card_type: horizontal-buttons-stack
+            1_link: /lovelace/home
+            1_name: Home
+            1_icon: mdi:home
+            2_link: /lovelace/security
+            2_name: Security
+            2_icon: mdi:shield-home
+            3_link: /lovelace/media
+            3_name: Media
+            3_icon: mdi:music
+            auto_order: true
+            grid_options:
+              columns: full
+
+          # Weather
+          - type: custom:vertical-stack-in-card
+            cards:
+              - type: custom:clock-weather-card
+                entity: weather.home
+                temperature_sensor: sensor.sonoff_1002138000_outdoor_temp
+                sun_entity: sun.sun
+                weather_icon_type: fill
+                animated_icon: true
+                locale: en-GB
+                time_pattern: HH:mm
+                time_format: 24
+                date_pattern: ccc, d.MM.yy
+                hide_forecast_section: true
+              - type: weather-forecast
+                entity: weather.home
+                forecast_type: hourly
+                forecast_slots: 6
+                show_current: false
+                show_forecast: true
+            grid_options:
+              columns: full
+
+          # Alarm
+          - type: custom:mushroom-alarm-control-panel-card
+            entity: alarm_control_panel.home_alarm
+            states:
+              - armed_home
+              - armed_away
+            grid_options:
+              columns: full
+
+          # Quick Actions
+          - type: custom:bubble-card
+            card_type: separator
+            name: Quick Actions
+            icon: mdi:lightning-bolt
+            button_type: name
+            sub_button:
+              - icon: mdi:white-balance-sunny
+                show_name: false
+                show_state: false
+                state_background: false
+                tap_action:
+                  action: perform-action
+                  perform_action: automation.trigger
+                  target:
+                    entity_id: automation.good_morning_routine
+                  data:
+                    skip_condition: true
+              - icon: mdi:weather-night
+                show_name: false
+                show_state: false
+                state_background: false
+                tap_action:
+                  action: perform-action
+                  perform_action: automation.trigger
+                  target:
+                    entity_id: automation.good_night_routine
+                  data:
+                    skip_condition: true
+            grid_options:
+              columns: full
+
+          # Rooms
+          - type: custom:bubble-card
+            card_type: separator
+            name: Rooms
+            icon: mdi:floor-plan
+            button_type: name
+            grid_options:
+              columns: full
+
+          - type: horizontal-stack
+            cards:
+              - type: custom:bubble-card
+                card_type: button
+                button_type: slider
+                name: Living Room
+                icon: mdi:sofa
+                entity: light.living_room_lights
+                button_action:
+                  tap_action:
+                    action: navigate
+                    navigation_path: '#LivingRoom'
+              - type: custom:bubble-card
+                card_type: button
+                button_type: slider
+                name: Log Cabin
+                icon: mdi:greenhouse
+                entity: light.log_cabin_lights
+                button_action:
+                  tap_action:
+                    action: navigate
+                    navigation_path: '#LogCabin'
+
+          - type: horizontal-stack
+            cards:
+              - type: custom:bubble-card
+                card_type: button
+                button_type: switch
+                name: Kitchen
+                icon: mdi:countertop
+                entity: switch.kitchen_light_switches
+                show_state: false
+                button_action:
+                  tap_action:
+                    action: navigate
+                    navigation_path: '#Kitchen'
+              - type: custom:bubble-card
+                card_type: button
+                button_type: switch
+                name: Back Garden
+                icon: mdi:flower
+                entity: light.back_garden_lights
+                show_state: false
+                button_action:
+                  tap_action:
+                    action: navigate
+                    navigation_path: '#BackGarden'
+
+          - type: horizontal-stack
+            cards:
+              - type: custom:bubble-card
+                card_type: button
+                button_type: name
+                name: Nursery
+                icon: mdi:teddy-bear
+                button_action:
+                  tap_action:
+                    action: navigate
+                    navigation_path: '#Nursery'
+              - type: custom:bubble-card
+                card_type: button
+                button_type: name
+                name: Sophia's Room
+                icon: mdi:cradle
+                button_action:
+                  tap_action:
+                    action: navigate
+                    navigation_path: '#SophiaBedroom'
+
+          # Back Garden Pop-up
+          - type: vertical-stack
+            cards:
+              - type: custom:bubble-card
+                card_type: pop-up
+                hash: '#BackGarden'
+                name: Back Garden
+                icon: mdi:flower
+                button_type: name
+                auto_close: ''
+              - type: custom:bubble-card
+                card_type: separator
+                name: Camera
+                icon: mdi:camera
+              - type: picture-glance
+                camera_view: live
+                fit_mode: cover
+                title: Back Garden
+                entities: []
+                camera_image: camera.back_garden_camera_live_view
+                aspect_ratio: 50%
+              - type: custom:bubble-card
+                card_type: separator
+                name: Lights
+                icon: mdi:lightbulb
+                sub_button:
+                  - icon: mdi:lightbulb
+                    tap_action:
+                      action: perform-action
+                      perform_action: switch.toggle
+                      target:
+                        device_id:
+                          - a28919298ac40a8a852a51016e0abcf8
+                          - a6227e337934ec422e0068624af580f1
+                      data: {}
+              - type: horizontal-stack
+                cards:
+                  - type: custom:bubble-card
+                    card_type: button
+                    button_type: switch
+                    entity: switch.back_garden_leds
+                    icon: mdi:string-lights
+                    name: String Lights
+                  - type: custom:bubble-card
+                    card_type: button
+                    button_type: switch
+                    entity: switch.pathway_lights
+                    icon: mdi:outdoor-lamp
+                    name: Pathway
+              - type: custom:bubble-card
+                card_type: separator
+                name: Sensors
+                icon: mdi:motion-sensor
+              - type: horizontal-stack
+                cards:
+                  - type: custom:bubble-card
+                    card_type: button
+                    button_type: state
+                    entity: binary_sensor.back_garden_motion
+                    name: Motion
+            grid_options:
+              columns: full
+
+          # Kitchen Pop-up
+          - type: vertical-stack
+            cards:
+              - type: custom:bubble-card
+                card_type: pop-up
+                hash: '#Kitchen'
+                name: Kitchen
+                icon: mdi:countertop
+                button_type: name
+                auto_close: ''
+              - type: custom:bubble-card
+                card_type: separator
+                name: Lights
+                icon: mdi:lightbulb
+                sub_button:
+                  - icon: mdi:lightbulb
+                    tap_action:
+                      action: perform-action
+                      perform_action: light.toggle
+                      target:
+                        area_id: kitchen
+                      data: {}
+              - type: horizontal-stack
+                cards:
+                  - type: custom:bubble-card
+                    card_type: button
+                    button_type: switch
+                    entity: switch.boiler_room_lights
+                    icon: mdi:lightbulb
+                    name: Boiler Room
+                  - type: custom:bubble-card
+                    card_type: button
+                    button_type: switch
+                    entity: switch.utility_room_switch
+                    icon: mdi:lightbulb
+                    name: Utility Room
+              - type: custom:bubble-card
+                card_type: separator
+                name: Sensors
+                icon: mdi:motion-sensor
+              - type: horizontal-stack
+                cards:
+                  - type: custom:bubble-card
+                    card_type: button
+                    button_type: state
+                    entity: binary_sensor.kitchen_window
+                    icon: mdi:window-closed-variant
+                    name: Window
+                  - type: custom:bubble-card
+                    card_type: button
+                    button_type: state
+                    entity: binary_sensor.kitchen_motion_sensor
+                    icon: mdi:motion-sensor
+                    name: Motion
+              - type: horizontal-stack
+                cards:
+                  - type: custom:bubble-card
+                    card_type: button
+                    button_type: state
+                    entity: binary_sensor.back_door_contact_sensor
+                    icon: mdi:door
+                    name: Back Door
+                  - type: custom:bubble-card
+                    card_type: button
+                    button_type: state
+                    entity: sensor.kitchen_thermostat_temperature
+                    icon: mdi:thermometer
+                    name: Temperature
+              - type: custom:bubble-card
+                card_type: separator
+                name: Media
+                icon: mdi:music
+              - type: custom:bubble-card
+                card_type: media-player
+                entity: media_player.kitchen_2
+            grid_options:
+              columns: full
+
+          # Living Room Pop-up
+          - type: vertical-stack
+            cards:
+              - type: custom:bubble-card
+                card_type: pop-up
+                hash: '#LivingRoom'
+                name: Living Room
+                icon: mdi:sofa
+                button_type: name
+                auto_close: ''
+              - type: custom:bubble-card
+                card_type: separator
+                name: Automations
+                icon: mdi:robot
+              - type: horizontal-stack
+                cards:
+                  - type: custom:bubble-card
+                    card_type: button
+                    button_type: name
+                    name: Movie Time
+                    icon: mdi:movie-play
+                    tap_action:
+                      action: perform-action
+                      perform_action: automation.trigger
+                      target:
+                        entity_id: automation.movie_time_action
+                      data:
+                        skip_condition: true
+                  - type: custom:bubble-card
+                    card_type: button
+                    button_type: name
+                    name: Night Lights
+                    icon: mdi:lightbulb-night
+                    tap_action:
+                      action: perform-action
+                      perform_action: automation.trigger
+                      target:
+                        entity_id: automation.movie_time
+                      data:
+                        skip_condition: true
+              - type: custom:bubble-card
+                card_type: separator
+                name: Lights
+                icon: mdi:lightbulb
+              - type: horizontal-stack
+                cards:
+                  - type: custom:bubble-card
+                    card_type: button
+                    button_type: switch
+                    entity: switch.living_room_light_switch
+                    icon: mdi:lightbulb
+                    name: Main Light
+                  - type: custom:bubble-card
+                    card_type: button
+                    button_type: switch
+                    entity: light.living_room_lamp
+                    icon: mdi:lamp
+                    name: Lamp
+              - type: horizontal-stack
+                cards:
+                  - type: custom:bubble-card
+                    card_type: button
+                    button_type: name
+                    entity: climate.fire_place
+                    icon: mdi:fireplace
+                    name: Fireplace
+                    tap_action:
+                      action: perform-action
+                      perform_action: climate.set_hvac_mode
+                      target:
+                        device_id: b93d3827066bd2701b26a219b312baf9
+                      data:
+                        hvac_mode: heat
+              - type: custom:bubble-card
+                card_type: separator
+                name: Windows
+                icon: mdi:window-closed-variant
+              - type: horizontal-stack
+                cards:
+                  - type: custom:bubble-card
+                    card_type: button
+                    button_type: state
+                    entity: binary_sensor.living_room_left
+                    name: Left
+                  - type: custom:bubble-card
+                    card_type: button
+                    button_type: state
+                    entity: binary_sensor.living_room_right
+                    name: Right
+              - type: custom:bubble-card
+                card_type: separator
+                name: Media
+                icon: mdi:music
+              - type: custom:bubble-card
+                card_type: media-player
+                entity: media_player.living_room_soundbar_2
+            grid_options:
+              columns: full
+
+          # Log Cabin Pop-up
+          - type: vertical-stack
+            cards:
+              - type: custom:bubble-card
+                card_type: pop-up
+                hash: '#LogCabin'
+                name: Log Cabin
+                icon: mdi:greenhouse
+                button_type: slider
+                entity: light.log_cabin_lights
+                auto_close: ''
+              - type: custom:bubble-card
+                card_type: separator
+                name: Automations
+                icon: mdi:robot
+              - type: horizontal-stack
+                cards:
+                  - type: custom:bubble-card
+                    card_type: button
+                    button_type: name
+                    name: Game Time
+                    icon: mdi:controller
+                    tap_action:
+                      action: perform-action
+                      perform_action: automation.trigger
+                      target:
+                        entity_id: automation.game_time_2
+                      data:
+                        skip_condition: true
+                  - type: custom:bubble-card
+                    card_type: button
+                    button_type: name
+                    name: Night Lights
+                    icon: mdi:lightbulb-night
+                    tap_action:
+                      action: perform-action
+                      perform_action: automation.trigger
+                      target:
+                        entity_id: automation.log_cabin_desk_lamp
+                      data:
+                        skip_condition: true
+              - type: custom:bubble-card
+                card_type: separator
+                name: Lights
+                icon: mdi:lightbulb
+                sub_button:
+                  - icon: mdi:lightbulb
+                    tap_action:
+                      action: perform-action
+                      perform_action: light.toggle
+                      target:
+                        area_id: log_cabin
+                      data: {}
+              - type: horizontal-stack
+                cards:
+                  - type: custom:bubble-card
+                    card_type: button
+                    button_type: switch
+                    entity: switch.internal_spotlights
+                    icon: mdi:spotlight
+                    name: Internal
+                  - type: custom:bubble-card
+                    card_type: button
+                    button_type: switch
+                    entity: switch.external_spotlights
+                    icon: mdi:spotlight-beam
+                    name: External
+              - type: horizontal-stack
+                cards:
+                  - type: custom:bubble-card
+                    card_type: button
+                    button_type: slider
+                    entity: light.dp_lamp
+                    name: Desk Lamp
+                  - type: custom:bubble-card
+                    card_type: button
+                    button_type: slider
+                    entity: light.rope_lights
+                    name: Rope Lights
+              - type: custom:bubble-card
+                card_type: separator
+                name: Sensors
+                icon: mdi:motion-sensor
+              - type: horizontal-stack
+                cards:
+                  - type: custom:bubble-card
+                    card_type: button
+                    button_type: state
+                    entity: binary_sensor.log_cabin_door
+                    name: Door
+                  - type: custom:bubble-card
+                    card_type: button
+                    button_type: state
+                    entity: binary_sensor.log_cabin_presence_sensor_occupancy
+                    name: Motion
+              - type: custom:bubble-card
+                card_type: separator
+                name: Plugs
+                icon: mdi:power-socket-uk
+                sub_button:
+                  - icon: mdi:power-socket-uk
+                    tap_action:
+                      action: perform-action
+                      perform_action: switch.turn_off
+                      target:
+                        area_id: log_cabin
+                      data: {}
+              - type: horizontal-stack
+                cards:
+                  - type: custom:bubble-card
+                    card_type: button
+                    button_type: switch
+                    entity: switch.office_sockets_socket_1
+                    name: Socket 1
+                  - type: custom:bubble-card
+                    card_type: button
+                    button_type: switch
+                    entity: switch.office_sockets_socket_2
+                    name: Socket 2
+              - type: horizontal-stack
+                cards:
+                  - type: custom:bubble-card
+                    card_type: button
+                    button_type: switch
+                    entity: switch.f1_track
+                    name: F1 Track
+              - type: custom:bubble-card
+                card_type: separator
+                name: Media
+                icon: mdi:music
+              - type: custom:bubble-card
+                card_type: media-player
+                entity: media_player.sonos_move
+            grid_options:
+              columns: full
+
+          # Nursery Pop-up
+          - type: vertical-stack
+            cards:
+              - type: custom:bubble-card
+                card_type: pop-up
+                hash: '#Nursery'
+                name: Nursery
+                icon: mdi:teddy-bear
+                button_type: name
+                auto_close: ''
+              - type: custom:bubble-card
+                card_type: separator
+                name: Automations
+                icon: mdi:robot
+              - type: horizontal-stack
+                cards:
+                  - type: custom:bubble-card
+                    card_type: button
+                    button_type: name
+                    name: Night Routine
+                    icon: mdi:lightbulb-night
+                    tap_action:
+                      action: perform-action
+                      perform_action: automation.trigger
+                      target:
+                        entity_id: automation.bed_routine_time_start_nursery_smart_button
+                      data:
+                        skip_condition: true
+                  - type: custom:bubble-card
+                    card_type: button
+                    button_type: name
+                    name: Camera Only
+                    icon: mdi:camera-gopro
+                    tap_action:
+                      action: perform-action
+                      perform_action: automation.trigger
+                      target:
+                        entity_id: automation.bed_time_routine_end_nursery_smart_button
+                      data:
+                        skip_condition: true
+              - type: custom:bubble-card
+                card_type: separator
+                name: Camera
+                icon: mdi:camera-gopro
+              - type: horizontal-stack
+                cards:
+                  - type: custom:bubble-card
+                    card_type: button
+                    button_type: switch
+                    entity: switch.sophia_camera
+                    icon: mdi:camera-gopro
+                    name: Sophia's Camera
+              - type: custom:bubble-card
+                card_type: separator
+                name: Sensors
+                icon: mdi:thermometer
+              - type: horizontal-stack
+                cards:
+                  - type: custom:bubble-card
+                    card_type: button
+                    button_type: state
+                    entity: sensor.nursery_temperature_sensor_temperature
+                    icon: mdi:thermometer
+                    name: Temperature
+                  - type: custom:bubble-card
+                    card_type: button
+                    button_type: state
+                    entity: sensor.nursery_temperature_sensor_humidity
+                    icon: mdi:water-percent
+                    name: Humidity
+              - type: custom:bubble-card
+                card_type: separator
+                name: Media
+                icon: mdi:music
+              - type: custom:bubble-card
+                card_type: media-player
+                entity: media_player.nursery
+            grid_options:
+              columns: full
+
+          # Sophia's Bedroom Pop-up
+          - type: vertical-stack
+            cards:
+              - type: custom:bubble-card
+                card_type: pop-up
+                hash: '#SophiaBedroom'
+                name: Sophia's Bedroom
+                icon: mdi:cradle
+                button_type: name
+                auto_close: ''
+              - type: custom:bubble-card
+                card_type: separator
+                name: Automations
+                icon: mdi:robot
+              - type: horizontal-stack
+                cards:
+                  - type: custom:bubble-card
+                    card_type: button
+                    button_type: name
+                    name: Night Routine
+                    icon: mdi:lightbulb-night
+                    tap_action:
+                      action: perform-action
+                      perform_action: automation.trigger
+                      target:
+                        entity_id: automation.bed_routine_time_start_nursery_smart_button
+                      data:
+                        skip_condition: true
+                  - type: custom:bubble-card
+                    card_type: button
+                    button_type: name
+                    name: Camera Only
+                    icon: mdi:camera-gopro
+                    tap_action:
+                      action: perform-action
+                      perform_action: automation.trigger
+                      target:
+                        entity_id: automation.bed_time_routine_end_nursery_smart_button
+                      data:
+                        skip_condition: true
+              - type: custom:bubble-card
+                card_type: separator
+                name: Camera
+                icon: mdi:camera-gopro
+              - type: horizontal-stack
+                cards:
+                  - type: custom:bubble-card
+                    card_type: button
+                    button_type: switch
+                    entity: switch.sophia_camera
+                    icon: mdi:camera-gopro
+                    name: Sophia's Camera
+              - type: custom:bubble-card
+                card_type: separator
+                name: Sensors
+                icon: mdi:thermometer
+              - type: horizontal-stack
+                cards:
+                  - type: custom:bubble-card
+                    card_type: button
+                    button_type: state
+                    entity: sensor.nursery_temperature_sensor_temperature
+                    icon: mdi:thermometer
+                    name: Temperature
+                  - type: custom:bubble-card
+                    card_type: button
+                    button_type: state
+                    entity: sensor.nursery_temperature_sensor_humidity
+                    icon: mdi:water-percent
+                    name: Humidity
+              - type: custom:bubble-card
+                card_type: separator
+                name: Media
+                icon: mdi:music
+              - type: custom:bubble-card
+                card_type: media-player
+                entity: media_player.nursery
+            grid_options:
+              columns: full
+
+          # Doorbell Pop-up (auto-opens on ring)
+          - type: vertical-stack
+            cards:
+              - type: custom:bubble-card
+                card_type: pop-up
+                hash: '#DoorBellCam'
+                name: Front Doorbell
+                icon: mdi:doorbell-video
+                button_type: name
+                trigger:
+                  - condition: state
+                    entity: binary_sensor.front_door_ding
+                    state: 'on'
+                auto_close: '15000'
+              - type: picture-glance
+                camera_view: live
+                fit_mode: cover
+                title: Front Door
+                entities: []
+                camera_image: camera.front_door_live_view
+                aspect_ratio: 50%
+            grid_options:
+              columns: full
+
+  # ══════════════════════════════════════════
+  # VIEW 2 — SECURITY
+  # ══════════════════════════════════════════
+  - type: sections
+    title: Security
+    path: security
+    icon: mdi:shield-home
+    max_columns: 1
+    sections:
+      - type: grid
+        cards:
+
+          # Navigation
+          - type: custom:bubble-card
+            card_type: horizontal-buttons-stack
+            1_link: /lovelace/home
+            1_name: Home
+            1_icon: mdi:home
+            2_link: /lovelace/security
+            2_name: Security
+            2_icon: mdi:shield-home
+            3_link: /lovelace/media
+            3_name: Media
+            3_icon: mdi:music
+            auto_order: true
+            grid_options:
+              columns: full
+
+          # Alarm
+          - type: custom:mushroom-alarm-control-panel-card
+            entity: alarm_control_panel.home_alarm
+            states:
+              - armed_home
+              - armed_away
+            grid_options:
+              columns: full
+
+          # Cameras
+          - type: custom:bubble-card
+            card_type: separator
+            name: Cameras
+            icon: mdi:camera
+            grid_options:
+              columns: full
+
+          - type: picture-glance
+            camera_view: live
+            fit_mode: cover
+            title: Front Door
+            entities: []
+            camera_image: camera.front_door_live_view
+            aspect_ratio: 50%
+            grid_options:
+              columns: full
+
+          - type: picture-glance
+            camera_view: live
+            fit_mode: cover
+            title: Back Garden
+            entities: []
+            camera_image: camera.back_garden_camera_live_view
+            aspect_ratio: 50%
+            grid_options:
+              columns: full
+
+          # Doors & Windows
+          - type: custom:bubble-card
+            card_type: separator
+            name: Doors & Windows
+            icon: mdi:door-sliding-lock
+            grid_options:
+              columns: full
+
+          - type: horizontal-stack
+            cards:
+              - type: custom:bubble-card
+                card_type: button
+                button_type: state
+                entity: binary_sensor.back_door_contact_sensor
+                name: Back Door
+                show_last_changed: true
+              - type: custom:bubble-card
+                card_type: button
+                button_type: state
+                entity: binary_sensor.log_cabin_door
+                name: Log Cabin Door
+                show_last_changed: true
+
+          - type: horizontal-stack
+            cards:
+              - type: custom:bubble-card
+                card_type: button
+                button_type: state
+                entity: binary_sensor.kitchen_window
+                name: Kitchen Window
+                show_last_updated: true
+              - type: custom:bubble-card
+                card_type: button
+                button_type: state
+                entity: binary_sensor.hall_window_contact_sensor
+                name: Hall Window
+                show_last_updated: true
+
+          - type: horizontal-stack
+            cards:
+              - type: custom:bubble-card
+                card_type: button
+                button_type: state
+                entity: binary_sensor.stairs_window
+                name: Stairs Window
+                show_last_updated: true
+              - type: custom:bubble-card
+                card_type: button
+                button_type: state
+                entity: binary_sensor.living_room_left
+                name: Living Room Left
+                show_last_updated: true
+
+          - type: horizontal-stack
+            cards:
+              - type: custom:bubble-card
+                card_type: button
+                button_type: state
+                entity: binary_sensor.living_room_right
+                name: Living Room Right
+                show_last_updated: true
+
+          # Motion Sensors
+          - type: custom:bubble-card
+            card_type: separator
+            name: Motion Sensors
+            icon: mdi:motion-sensor
+            grid_options:
+              columns: full
+
+          - type: horizontal-stack
+            cards:
+              - type: custom:bubble-card
+                card_type: button
+                button_type: state
+                entity: binary_sensor.hall_motion_sensor
+                name: Hall
+                show_last_updated: true
+              - type: custom:bubble-card
+                card_type: button
+                button_type: state
+                entity: binary_sensor.living_room_motion
+                name: Living Room
+                show_last_changed: true
+
+          - type: horizontal-stack
+            cards:
+              - type: custom:bubble-card
+                card_type: button
+                button_type: state
+                entity: binary_sensor.kitchen_motion_sensor
+                name: Kitchen
+                show_last_changed: true
+              - type: custom:bubble-card
+                card_type: button
+                button_type: state
+                entity: binary_sensor.sonoff_a4800fcc14_occupancy
+                name: Log Cabin
+                show_last_updated: true
+
+          - type: horizontal-stack
+            cards:
+              - type: custom:bubble-card
+                card_type: button
+                button_type: state
+                entity: binary_sensor.back_garden_motion
+                name: Back Garden
+
+  # ══════════════════════════════════════════
+  # VIEW 3 — MEDIA
+  # ══════════════════════════════════════════
+  - type: sections
+    title: Media
+    path: media
+    icon: mdi:music
+    max_columns: 1
+    sections:
+      - type: grid
+        cards:
+
+          # Navigation
+          - type: custom:bubble-card
+            card_type: horizontal-buttons-stack
+            1_link: /lovelace/home
+            1_name: Home
+            1_icon: mdi:home
+            2_link: /lovelace/security
+            2_name: Security
+            2_icon: mdi:shield-home
+            3_link: /lovelace/media
+            3_name: Media
+            3_icon: mdi:music
+            auto_order: true
+            grid_options:
+              columns: full
+
+          - type: custom:bubble-card
+            card_type: separator
+            name: Living Room
+            icon: mdi:sofa
+            grid_options:
+              columns: full
+
+          - type: custom:bubble-card
+            card_type: media-player
+            entity: media_player.living_room_soundbar_2
+            grid_options:
+              columns: full
+
+          - type: custom:bubble-card
+            card_type: separator
+            name: Kitchen
+            icon: mdi:countertop
+            grid_options:
+              columns: full
+
+          - type: custom:bubble-card
+            card_type: media-player
+            entity: media_player.kitchen_2
+            grid_options:
+              columns: full
+
+          - type: custom:bubble-card
+            card_type: separator
+            name: Log Cabin
+            icon: mdi:greenhouse
+            grid_options:
+              columns: full
+
+          - type: custom:bubble-card
+            card_type: media-player
+            entity: media_player.sonos_move
+            grid_options:
+              columns: full
+
+          - type: custom:bubble-card
+            card_type: separator
+            name: Nursery
+            icon: mdi:teddy-bear
+            grid_options:
+              columns: full
+
+          - type: custom:bubble-card
+            card_type: media-player
+            entity: media_player.nursery
+            grid_options:
+              columns: full
